@@ -4,14 +4,14 @@ A Java-based console application that simulates a taxi booking service. The appl
 
 ## Features
 
-Taxi Booking: Book taxis between predefined locations (A to F).
-Automatic Taxi Allocation: Allocates an available taxi based on pickup location and availability.
-Nearest Taxi Selection: Selects the nearest available taxi when no taxi is present at the pickup point.
-Earnings-Based Tie-Breaking: Prioritizes the taxi with lower total earnings when multiple eligible taxis are equally suitable.
-Fare Calculation: Calculates fares based on travel distance.
-Booking Management: Maintains booking details for each taxi.
-Taxi Details: Displays taxi information, current location, total earnings, and availability.
-Input Validation: Handles invalid customer IDs, locations, pickup times, and menu options.
+- Taxi Booking: Book taxis between predefined locations (A to F).
+- Automatic Taxi Allocation: Allocates an available taxi based on pickup location and availability.
+- Nearest Taxi Selection: Selects the nearest available taxi when no taxi is present at the pickup point.
+- Earnings-Based Tie-Breaking: Prioritizes the taxi with lower total earnings when multiple eligible taxis are equally suitable.
+- Fare Calculation: Calculates fares based on travel distance.
+- Booking Management: Maintains booking details for each taxi.
+- Taxi Details: Displays taxi information, current location, total earnings, and availability.
+- Input Validation: Handles invalid customer IDs, locations, pickup times, and menu options.
 
 ## Technologies Used
 
