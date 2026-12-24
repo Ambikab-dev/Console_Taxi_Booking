@@ -22,13 +22,13 @@ public class Taxi_Service {
     public int getDistance(char from, char to){
         int fromDistance = (int) from;
         int toDistance = (int) to;
-        return (toDistance - fromDistance) * DISTANCE_BETWEEN_POINTS;
+        return Math.abs(toDistance - fromDistance) * DISTANCE_BETWEEN_POINTS;
     }
 
     public int getTravelTime(char from, char to){
         int fromDistance = (int) from;
         int toDistance = (int) to;
-        return (toDistance - fromDistance) * TIME_BETWEEN_POINTS;
+        return Math.abs(toDistance - fromDistance) * TIME_BETWEEN_POINTS;
     }
 
     public int calculateFare(int distance){
@@ -41,7 +41,7 @@ public class Taxi_Service {
     public Taxi findFreeTaxiAtPoint(char point, int pickupTime){
         Taxi tempTaxi = null;
         for(Taxi taxi : taxis){
-            if(taxi.isFree() && taxi.getCurrentPoint() == point && taxi.getFreeAfterTime() < pickupTime){
+            if (taxi.getCurrentPoint() == point && taxi.getFreeAfterTime() <= pickupTime){
                 if(tempTaxi == null || (taxi.getTotalEarnings() < tempTaxi.getTotalEarnings()))
                     tempTaxi = taxi;
             }
@@ -49,36 +49,57 @@ public class Taxi_Service {
         return tempTaxi;
     }
 
-    public Taxi findNearestFreeTaxi(char point, int pickupTime){
+    public Taxi findNearestFreeTaxi(char point, int pickupTime) {
         int minDistance = Integer.MAX_VALUE;
         List<Taxi> nearByTaxis = new ArrayList<>();
 
-        for(Taxi taxi : taxis){
-            if(taxi.isFree() && taxi.getFreeAfterTime() < pickupTime){
+        for (Taxi taxi : taxis) {
+
+            if (taxi.getFreeAfterTime() <= pickupTime) {
+
                 int distance = getDistance(taxi.getCurrentPoint(), point);
-                if(distance < minDistance){
+
+                if (distance < minDistance) {
                     minDistance = distance;
+
+                    // Remove previously selected farther taxis
+                    nearByTaxis.clear();
+
                     nearByTaxis.add(taxi);
                 }
-                else if(distance == minDistance){
+                else if (distance == minDistance) {
                     nearByTaxis.add(taxi);
                 }
             }
         }
 
-        if(nearByTaxis.isEmpty())
+        if (nearByTaxis.isEmpty()) {
             return null;
-
+        }
 
         Taxi bestTaxi = nearByTaxis.get(0);
-        for (Taxi t : nearByTaxis){
-            if(t.getTotalEarnings() < bestTaxi.getTotalEarnings())
+
+        for (Taxi t : nearByTaxis) {
+            if (t.getTotalEarnings() < bestTaxi.getTotalEarnings()) {
                 bestTaxi = t;
+            }
         }
+
         return bestTaxi;
     }
 
+
     public boolean bookTaxi(int customerId,char pickupPoint, char dropPoint, int pickupTime) {
+
+        if (customerId <= 0 || !isValidPoint(pickupPoint)
+                || !isValidPoint(dropPoint)
+                || pickupPoint == dropPoint
+                || pickupTime < 0 || pickupTime > 23) {
+
+            System.out.println("Invalid booking details.");
+            return false;
+        }
+
         Taxi allocatedTaxi = findFreeTaxiAtPoint(pickupPoint, pickupTime);
         if (allocatedTaxi == null) {
             allocatedTaxi = findNearestFreeTaxi(pickupPoint, pickupTime);
@@ -99,7 +120,6 @@ public class Taxi_Service {
         allocatedTaxi.addEarnings(fare);
         allocatedTaxi.setCurrentPoint(dropPoint);
         allocatedTaxi.setFreeAfterTime(dropTime);
-        allocatedTaxi.setFree(false);
 
         System.out.println("Taxi" + allocatedTaxi.getTaxiId() + " is allocated");
         return true;
@@ -109,5 +129,14 @@ public class Taxi_Service {
             for(Taxi taxi : taxis){
                 System.out.println(taxi);
             }
+        }
+
+        public boolean isValidPoint(char point) {
+            for (char p : POINTS) {
+                 if (p == point) {
+                     return true;
+                 }
+            }
+            return false;
         }
 }

@@ -72,4 +72,15 @@ public class Booking {
     public void setAmount(int amount) {
         this.amount = amount;
     }
+
+    @Override
+    public String toString() {
+        return "Booking ID: " + bookingId +
+                ", Customer ID: " + customerId +
+                ", From: " + fromPoint +
+                ", To: " + toPoint +
+                ", Pickup Time: " + pickupTime +
+                ", Drop Time: " + dropTime +
+                ", Amount: Rs." + amount;
+    }
 }

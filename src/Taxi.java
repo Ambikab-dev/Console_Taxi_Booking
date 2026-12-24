@@ -7,7 +7,6 @@ public class Taxi {
     private char currentPoint;
     private int totalEarnings;
     private List<Booking> bookings;
-    private boolean isFree;
     private int freeAfterTime;
 
     public Taxi(int taxiId) {
@@ -15,7 +14,6 @@ public class Taxi {
         this.currentPoint = 'A';
         this.totalEarnings = 0;
         this.bookings = new ArrayList<>();
-        this.isFree = true;
         this.freeAfterTime = 0;
     }
 
@@ -51,19 +49,19 @@ public class Taxi {
         this.bookings = bookings;
     }
 
-    public boolean isFree() {
-        return isFree;
-    }
-
-    public void setFree(boolean free) {
-        isFree = free;
-    }
-
     public int getFreeAfterTime() {
         return freeAfterTime;
     }
 
     public void setFreeAfterTime(int freeAfterTime) {
         this.freeAfterTime = freeAfterTime;
+    }
+
+    @Override
+    public String toString() {
+        return "Taxi ID: " + taxiId +
+                ", Current Point: " + currentPoint +
+                ", Total Earnings: " + totalEarnings +
+                ", Free After Time: " + freeAfterTime;
     }
 }
